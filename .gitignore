@@ -40,3 +40,9 @@ frontend/build/
 *.env
 .env
 application-local.properties
+
+### Misc
+.DS_Store
+Thumbs.db
+logs/
+

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import api from '../api/axios';
 
 const ParticleBg = () => {
   const canvasRef = useRef(null);
@@ -68,9 +69,15 @@ const SignUpPage = ({ onLogin, onSignUp, onBack }) => {
     if (form.password.length < 6) { setError('Password must be at least 6 characters.'); return; }
     if (form.password !== form.confirm) { setError('Passwords do not match.'); return; }
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1200));
-    setLoading(false);
-    if (onSignUp) onSignUp(form);
+    try {
+      await api.post('/api/auth/signup', { name: form.name, email: form.email, password: form.password });
+      setLoading(false);
+      if (onSignUp) onSignUp();
+    } catch (err) {
+      setLoading(false);
+      const msg = err.response?.data?.error || 'Sign up failed. Please try again.';
+      setError(msg);
+    }
   };
 
   return (

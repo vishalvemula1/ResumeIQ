@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import api from '../api/axios';
 
 const ParticleBg = () => {
   const canvasRef = useRef(null);
@@ -52,9 +53,15 @@ const LoginPage = ({ onLogin, onSignUp, onBack }) => {
     if (!form.email.includes('@')) { setError('Please enter a valid email.'); return; }
     if (!form.password) { setError('Please enter your password.'); return; }
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1200));
-    setLoading(false);
-    if (onLogin) onLogin(form);
+    try {
+      const res = await api.post('/api/auth/login', { email: form.email, password: form.password });
+      setLoading(false);
+      if (onLogin) onLogin(res.data);
+    } catch (err) {
+      setLoading(false);
+      const msg = err.response?.data?.error || 'Login failed. Please try again.';
+      setError(msg);
+    }
   };
 
   return (

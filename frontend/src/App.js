@@ -25,7 +25,7 @@ function App() {
   if (page === 'signup') {
     return (
       <SignUpPage
-        onSignUp={() => navigate('analyze')}
+        onSignUp={() => navigate('login')}
         onLogin={() => navigate('login')}
         onBack={() => navigate('home')}
       />
